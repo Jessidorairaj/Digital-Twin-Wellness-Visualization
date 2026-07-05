@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cyber-bg: #0d1117;
+  --color-cyber-darker: #07090d;
+  --color-cyber-card: rgba(22, 28, 38, 0.6);
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-green: #39ff14;
+  --color-cyber-red: #ff0055;
+  --color-cyber-magenta: #f000ff;
+  --color-cyber-yellow: #ffb700;
+  
+  --animate-scanline: scanline 6s linear infinite;
+  --animate-scanner-pulse: scanner-pulse 2s ease-in-out infinite;
+  --animate-glow-pulse-cyan: glow-pulse-cyan 3s ease-in-out infinite;
+  --animate-glow-pulse-red: glow-pulse-red 2s ease-in-out infinite;
+  --animate-grid-drift: grid-drift 20s linear infinite;
+  --animate-glitch: glitch 0.3s ease-in-out infinite alternate;
+}
+
+/* Custom keyframe animations */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes scanner-pulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.98); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+@keyframes glow-pulse-cyan {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.4)) drop-shadow(0 0 12px rgba(0, 240, 255, 0.2)); }
+  50% { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.8)) drop-shadow(0 0 25px rgba(0, 240, 255, 0.4)); }
+}
+
+@keyframes glow-pulse-red {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 0, 85, 0.4)) drop-shadow(0 0 12px rgba(255, 0, 85, 0.2)); }
+  50% { filter: drop-shadow(0 0 12px rgba(255, 0, 85, 0.8)) drop-shadow(0 0 30px rgba(255, 0, 85, 0.5)); }
+}
+
+@keyframes grid-drift {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 40px 40px; }
+}
+
+@keyframes glitch {
+  0% { filter: hue-rotate(0deg) saturate(1); }
+  50% { filter: hue-rotate(15deg) saturate(1.2) contrast(1.1); }
+  100% { filter: hue-rotate(-10deg) saturate(1.5) contrast(1.2); }
+}
+
+/* Custom Utilities for High-End Glassmorphism and Glow */
+.glass-panel {
+  background: rgba(13, 17, 23, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.2), inset 0 0 15px rgba(255, 0, 85, 0.05);
+  border-color: rgba(255, 0, 85, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.15), inset 0 0 15px rgba(57, 255, 20, 0.05);
+  border-color: rgba(57, 255, 20, 0.3);
+}
+
+.glow-magenta {
+  box-shadow: 0 0 15px rgba(240, 0, 255, 0.15), inset 0 0 15px rgba(240, 0, 255, 0.05);
+  border-color: rgba(240, 0, 255, 0.3);
+}
+
+/* Tech Grid Background */
+.tech-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Webkit scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Hide input range styling defaults */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.08);
+  height: 6px;
+  border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px; /* Centers thumb on the track */
+  background-color: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+}
+
+input[type="range"]:focus::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.12);
+}

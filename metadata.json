@@ -1,0 +1,6 @@
+{
+  "name": "Digital Twin Wellness Visualizer",
+  "description": "An interactive, educational wellness visualization tool comparing an optimal human avatar with a simulated twin affected by sleep, stress, hydration, screen time, and activity metrics.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
